@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>북촌 아라파파 · à la papa | 북촌포구 오션뷰 베이커리 카페</title>
+<meta name="description" content="제주 조천읍 북촌포구 바로 앞, 다려도가 보이는 오션뷰 베이커리 카페 북촌 아라파파. 48시간 저온 숙성 소금빵과 수제 홍차밀크잼.">
+<meta property="og:title" content="북촌 아라파파 · à la papa">
+<meta property="og:description" content="바다와 마주하는 한가롭고 느긋한 시간. 북촌포구 오션뷰 베이커리 카페.">
+<meta property="og:image" content="images/sea-rocks.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ① 인트로: 커피 한 방울이 바다가 되는 순간 -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-stage">
+    <svg class="brew" viewBox="0 0 200 260" role="img" aria-label="커피가 내려지는 드리퍼">
+      <defs>
+        <clipPath id="cupClip"><path d="M52 168 h96 l-8 70 a14 14 0 0 1 -14 12 h-52 a14 14 0 0 1 -14 -12 z"/></clipPath>
+        <linearGradient id="coffeeGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8a5a3b"/><stop offset="1" stop-color="#4a2c1d"/>
+        </linearGradient>
+      </defs>
+      <!-- 드리퍼 -->
+      <path class="dripper" d="M40 40 h120 l-42 62 h-36 z"/>
+      <rect class="dripper" x="74" y="102" width="52" height="10" rx="3"/>
+      <rect class="dripper-base" x="34" y="112" width="132" height="8" rx="4"/>
+      <!-- 떨어지는 방울 -->
+      <g class="drops">
+        <path class="drop d1" d="M100 124 c-4 6 -6 9 -6 12 a6 6 0 0 0 12 0 c0 -3 -2 -6 -6 -12z"/>
+        <path class="drop d2" d="M100 124 c-4 6 -6 9 -6 12 a6 6 0 0 0 12 0 c0 -3 -2 -6 -6 -12z"/>
+        <path class="drop d3" d="M100 124 c-4 6 -6 9 -6 12 a6 6 0 0 0 12 0 c0 -3 -2 -6 -6 -12z"/>
+      </g>
+      <!-- 잔 -->
+      <g clip-path="url(#cupClip)">
+        <rect class="coffee" x="40" y="250" width="120" height="90" fill="url(#coffeeGrad)"/>
+      </g>
+      <path class="cup" d="M52 168 h96 l-8 70 a14 14 0 0 1 -14 12 h-52 a14 14 0 0 1 -14 -12 z"/>
+      <path class="cup" d="M146 184 a18 18 0 0 1 0 36 h-6"/>
+    </svg>
+    <p class="intro-word">à la papa<span>한가로이, 천천히</span></p>
+  </div>
+  <div class="intro-reveal" id="introReveal"></div>
+  <button class="intro-skip" id="introSkip" type="button">건너뛰기</button>
+</div>
+
+<!-- 헤더 -->
+<header class="site-header" id="top">
+  <a class="logo" href="#top" aria-label="북촌 아라파파 홈">
+    <span class="logo-en">à la papa</span>
+    <span class="logo-ko">북촌 아라파파</span>
+  </a>
+  <nav class="nav" id="nav" aria-label="주요 메뉴">
+    <a href="#about">이야기</a>
+    <a href="#menu">메뉴</a>
+    <a href="#view">바다 뷰</a>
+    <a href="#visit">오시는 길</a>
+    <a href="#trip">여행 코스</a>
+  </nav>
+  <button class="wave-btn" id="waveBtn" type="button" aria-pressed="false" title="파도 소리 켜기">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 10c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></svg>
+    <span>물멍</span>
+  </button>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<main>
+<!-- ② 히어로 -->
+<section class="hero" id="hero">
+  <div class="hero-media">
+    <img src="images/sea-rocks.jpg" alt="북촌포구 현무암 해안 너머로 보이는 무인도 다려도" fetchpriority="high">
+    <div class="hero-tint" id="heroTint"></div>
+  </div>
+  <div class="hero-copy">
+    <p class="eyebrow">Bukchon Port · Jeju · Boulangerie et Café</p>
+    <h1>바다와 마주하는<br>한가롭고 느긋한 시간</h1>
+    <p class="hero-sub">북촌포구 바로 앞, 다려도가 보이는 창가에서<br>48시간 천천히 숙성한 빵을 만나보세요.</p>
+    <div class="hero-actions">
+      <a class="btn btn-light" href="#menu">시그니처 메뉴</a>
+      <a class="btn btn-ghost" href="#visit">오시는 길</a>
+    </div>
+  </div>
+  <div class="status" id="openStatus" aria-live="polite"></div>
+  <a class="scroll-cue" href="#quick" aria-label="아래로">
+    <span></span>
+  </a>
+</section>
+
+<!-- 퀵 정보 -->
+<section class="quick" id="quick" aria-label="매장 핵심 정보">
+  <div class="quick-item">
+    <span class="q-label">위치</span>
+    <strong>제주시 조천읍 북촌15길 60</strong>
+    <span class="q-note">북촌포구 바닷가 바로 앞</span>
+  </div>
+  <div class="quick-item">
+    <span class="q-label">영업시간</span>
+    <strong>매일 10:00 – 19:00</strong>
+    <span class="q-note">라스트 오더 18:30</span>
+  </div>
+  <div class="quick-item">
+    <span class="q-label">주차</span>
+    <strong>방파제 공용주차장</strong>
+    <span class="q-note">매장 옆 도보 10초</span>
+  </div>
+  <div class="quick-item q-accent">
+    <span class="q-label">혜택</span>
+    <strong>엔젤 키 10% 할인</strong>
+    <span class="q-note">결제 금액 기준</span>
+  </div>
+</section>
+
+<!-- ③ 브랜드 이야기 -->
+<section class="about section" id="about">
+  <div class="about-text reveal">
+    <p class="eyebrow dark">About Arapapa</p>
+    <h2>한가로이, 천천히<br>바다를 느끼다</h2>
+    <p>'아라파파'는 프랑스어로 <em>'한가로이, 천천히'</em>라는 뜻을 담고 있습니다.
+    48시간 저온 숙성 반죽으로 정성껏 구워낸 속 편한 빵, 그리고 잔잔한 파도 소리가 울려 퍼지는 북촌포구 바다가 만나는 곳.</p>
+    <p>제주시 연동 본점에서 쌓아온 베이커리의 깊이에, 북촌점은 다려도가 보이는 통창과 바다에 닿을 듯한 야외 테라스를 더했습니다.
+    일상의 분주함을 잠시 내려놓고 느긋한 휴식의 순간을 누려보세요.</p>
+    <ul class="about-points">
+      <li><b>48h</b><span>저온 숙성 반죽</span></li>
+      <li><b>1·2F</b><span>통창 오션뷰</span></li>
+      <li><b>Kids</b><span>아이와 함께 환영</span></li>
+    </ul>
+  </div>
+  <div class="about-media reveal">
+    <img class="am-main" src="images/hero-building.jpg" alt="노을 무렵 불이 켜진 à la papa 2층 건물" loading="lazy">
+    <img class="am-sub" src="images/counter.jpg" alt="빵이 진열된 매장 내부" loading="lazy">
+  </div>
+</section>
+
+<!-- ④ 시그니처 -->
+<section class="signature section" id="signature">
+  <div class="section-head reveal">
+    <p class="eyebrow dark">Signature</p>
+    <h2>아라파파에 오면 꼭</h2>
+  </div>
+  <div class="sig-grid">
+    <article class="sig-card reveal">
+      <div class="sig-img"><img src="images/saltbread.jpg" alt="갓 구운 소금빵" loading="lazy">
+        <p class="sig-hover">48시간 저온 숙성 반죽으로<br>겉은 바삭, 속은 촉촉하게</p></div>
+      <div class="sig-body"><span class="tag">제주 3대 소금빵</span><h3>소금빵</h3><p class="price">3,500원</p></div>
+    </article>
+    <article class="sig-card reveal">
+      <div class="sig-img"><img src="images/loaf.jpg" alt="아라파파 포장 빵" loading="lazy">
+        <p class="sig-hover">얼그레이 찻잎 향과 생크림의 부드러움<br>빠르게 매진되는 필수 구매 품목</p></div>
+      <div class="sig-body"><span class="tag">시그니처 잼</span><h3>수제 홍차밀크잼 <small>180g</small></h3><p class="price">10,000 – 12,000원</p></div>
+    </article>
+    <article class="sig-card reveal">
+      <div class="sig-img"><img src="images/terrace.jpg" alt="바다 앞 파라솔 테라스 좌석" loading="lazy">
+        <p class="sig-hover">빵과 음료를 함께,<br>통창과 테라스에서 바다를 보며</p></div>
+      <div class="sig-body"><span class="tag">인기 세트</span><h3>에프터눈 티 세트</h3><p class="price">매장 문의</p></div>
+    </article>
+  </div>
+</section>
+
+<!-- ⑤ 메뉴 -->
+<section class="menu section" id="menu">
+  <div class="section-head reveal">
+    <p class="eyebrow dark">Menu &amp; Bakery</p>
+    <h2>메뉴</h2>
+    <p class="lead">표시되지 않은 가격은 매장에서 확인해 주세요.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="메뉴 분류">
+    <button role="tab" aria-selected="true" data-tab="bakery">베이커리</button>
+    <button role="tab" aria-selected="false" data-tab="signature">시그니처 음료</button>
+    <button role="tab" aria-selected="false" data-tab="coffee">커피 · 라떼</button>
+    <button role="tab" aria-selected="false" data-tab="tea">차 · 에이드</button>
+  </div>
+  <div class="menu-panels">
+    <div class="panel active" data-panel="bakery" role="tabpanel">
+      <ul class="menu-list">
+        <li><span>소금빵 <i>제주 3대 소금빵</i></span><b>3,500</b></li>
+        <li><span>앙버터 소금빵</span><b>4,500</b></li>
+        <li><span>제주 말차 크림빵</span><b>매장 문의</b></li>
+        <li><span>초코 깜빠뉴</span><b>매장 문의</b></li>
+        <li><span>모카번</span><b>매장 문의</b></li>
+        <li><span>팥 소보로</span><b>매장 문의</b></li>
+        <li><span>수제 홍차밀크잼 180g</span><b>10,000–12,000</b></li>
+      </ul>
+      <p class="menu-more">그 외 얼그레이 빵, 크로아상, 에그타르트, 쿠키, 호두파이, 치즈케이크, 바게트, 스콘 등</p>
+    </div>
+    <div class="panel" data-panel="signature" role="tabpanel">
+      <ul class="menu-list">
+        <li><span>아라파파커피 <i>북촌점 시그니처</i></span><b>7,500</b></li>
+        <li><span>제주 말차 크림라떼</span><b>7,500</b></li>
+        <li><span>제주 우도 땅콩 크림라떼</span><b>7,500</b></li>
+        <li><span>에프터눈 티 세트</span><b>매장 문의</b></li>
+      </ul>
+    </div>
+    <div class="panel" data-panel="coffee" role="tabpanel">
+      <ul class="menu-list">
+        <li><span>아메리카노</span><b>5,000–6,000</b></li>
+        <li><span>카페라테</span><b>6,500</b></li>
+      </ul>
+      <p class="menu-more">카푸치노, 바닐라라떼, 카라멜마끼아또, 에스프레소, 아포가토, 카페모카<br>녹차라떼, 초코라떼, 진저라떼, 로얄 밀크티, 고구마라떼, 딸기라떼</p>
+    </div>
+    <div class="panel" data-panel="tea" role="tabpanel">
+      <p class="menu-more first">레몬차, 생강차, 자몽차, 유자차, 캐모마일, 페퍼민트, 홍차(얼그레이 · 다즐링)<br>
+      토마토주스, 요거트스무디(딸기 · 플레인 · 망고), 오레오쿠키쉐이크, 아이스크림쉐이크<br>
+      레몬에이드, 자몽에이드, 유자에이드, 복숭아아이스티</p>
+    </div>
+  </div>
+  <div class="bread-strip" aria-label="빵 사진">
+    <img src="images/saltbread-tray.jpg" alt="소금빵 진열" loading="lazy">
+    <img src="images/scones.jpg" alt="스콘" loading="lazy">
+    <img src="images/choco.jpg" alt="초코 디저트" loading="lazy">
+    <img src="images/focaccia.jpg" alt="올리브 빵" loading="lazy">
+    <img src="images/cube.jpg" alt="큐브 식빵" loading="lazy">
+    <img src="images/cookies.jpg" alt="쿠키" loading="lazy">
+    <img src="images/sweets.jpg" alt="구움과자" loading="lazy">
+  </div>
+</section>
+
+<!-- ⑥ 창문 너머 바다 -->
+<section class="window" id="view">
+  <div class="window-sticky">
+    <div class="window-frame" id="windowFrame">
+      <img src="images/sea-frame.jpg" alt="야외 마당의 45도 액자 포토존과 등대 방파제" loading="lazy">
+    </div>
+    <div class="window-copy" id="windowCopy">
+      <p class="eyebrow">The View</p>
+      <h2>창 너머, 다려도</h2>
+      <p>정자와 등대가 어우러진 무인도 다려도.<br>1·2층 통창과 야외 테라스에서 파도 소리와 함께 '물멍'을 즐겨보세요.<br>마당의 <b>45도 액자 포토존</b>은 인생샷 명소입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 갤러리 -->
+<section class="gallery section" aria-label="공간 사진">
+  <figure class="g1 reveal"><img src="images/building-wide.jpg" alt="야외 테라스와 건물 전경" loading="lazy"></figure>
+  <figure class="g2 reveal"><img src="images/sunset-village.jpg" alt="노을 진 북촌 마을" loading="lazy"></figure>
+  <figure class="g3 reveal"><img src="images/garden.jpg" alt="야외 정원 좌석" loading="lazy"></figure>
+  <figure class="g4 reveal"><img src="images/sweets.jpg" alt="알록달록한 구움과자 진열" loading="lazy"></figure>
+</section>
+
+<!-- ⑦ 오시는 길 -->
+<section class="visit section" id="visit">
+  <div class="section-head reveal">
+    <p class="eyebrow dark">Location &amp; Facilities</p>
+    <h2>오시는 길</h2>
+  </div>
+  <div class="visit-grid">
+    <div class="visit-info reveal">
+      <dl>
+        <dt>주소</dt><dd>제주특별자치도 제주시 조천읍 북촌15길 60<br><small>지번 북촌리 434-1 · 북촌포구 바닷가 바로 앞</small></dd>
+        <dt>전화</dt><dd><a href="tel:0647648204">064-764-8204</a></dd>
+        <dt>영업</dt><dd>매일 10:00 – 19:00 (라스트 오더 18:30)<br><small>운영 상황에 따라 마감이 18:00–18:30으로 바뀔 수 있어요. 늦은 오후 방문 시 전화로 확인해 주세요.</small></dd>
+        <dt>편의</dt><dd>키즈 환영 · 무료 Wi‑Fi · 화장실 · 좌석 예약 없이 선착순</dd>
+      </dl>
+      <div class="notice" role="note">
+        <b>연동 본점과 다른 매장이에요.</b>
+        내비게이션에 "북촌15길 60"으로 검색해 주세요. (연동 본점: 제주시 국기로3길 2)
+      </div>
+      <div class="map-btns">
+        <a class="btn btn-dark" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%A1%B0%EC%B2%9C%EC%9D%8D%20%EB%B6%81%EC%B4%8C15%EA%B8%B8%2060" target="_blank" rel="noopener">네이버 지도</a>
+        <a class="btn btn-dark" href="https://map.kakao.com/?q=%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%A1%B0%EC%B2%9C%EC%9D%8D%20%EB%B6%81%EC%B4%8C15%EA%B8%B8%2060" target="_blank" rel="noopener">카카오맵</a>
+      </div>
+    </div>
+    <div class="parking reveal" id="parking">
+      <h3>주차 안내</h3>
+      <svg viewBox="0 0 400 300" role="img" aria-label="주차 위치 안내 그림: 바다 쪽에 매장, 매장 앞 전용 주차 3대, 매장 바로 옆 방파제 공용주차장">
+        <rect x="0" y="0" width="400" height="90" class="pk-sea"/>
+        <path d="M0 90 q50 -12 100 0 t100 0 t100 0 t100 0" class="pk-wave"/>
+        <text x="20" y="40" class="pk-t-sea">북촌포구 바다 · 다려도 방향</text>
+        <rect x="250" y="70" width="140" height="20" class="pk-pier"/><text x="320" y="64" class="pk-t-small" text-anchor="middle">등대 방파제</text>
+        <rect x="40" y="110" width="140" height="80" rx="6" class="pk-cafe"/>
+        <text x="110" y="148" class="pk-t-cafe" text-anchor="middle">à la papa</text>
+        <text x="110" y="170" class="pk-t-small" text-anchor="middle">카페</text>
+        <g class="pk-own"><rect x="40" y="205" width="140" height="50" rx="6"/>
+          <text x="110" y="235" text-anchor="middle">전용 주차 약 3대</text></g>
+        <g class="pk-public"><rect x="210" y="110" width="170" height="145" rx="6"/>
+          <text x="295" y="175" text-anchor="middle" class="pk-big">P</text>
+          <text x="295" y="205" text-anchor="middle">방파제 공용주차장</text>
+          <text x="295" y="225" text-anchor="middle" class="pk-t-small">넓어요 · 추천</text></g>
+        <path d="M210 170 h-28" class="pk-arrow"/>
+        <text x="196" y="285" text-anchor="middle" class="pk-t-small">카페까지 도보 약 10초</text>
+      </svg>
+      <p>매장 앞 공간이 협소하니, 바로 옆 방파제 공용주차장을 이용해 주세요.</p>
+    </div>
+  </div>
+  <div class="angel reveal">
+    <span>Angel Key</span>
+    <p>엔젤 키 혜택 매장 · 결제 금액 <b>10% 할인</b></p>
+  </div>
+</section>
+
+<!-- ⑧ 반나절 여행 코스 -->
+<section class="trip section" id="trip">
+  <div class="section-head reveal">
+    <p class="eyebrow dark">Bukchon Travel Guide</p>
+    <h2>아라파파에서 시작하는<br>북촌 반나절</h2>
+  </div>
+  <ol class="course">
+    <li class="reveal"><span class="c-time">도보</span><h3>북촌포구 · 등대 방파제</h3><p>카페 바로 앞. 고요한 포구 마을과 파도를 따라 산책해요.</p></li>
+    <li class="reveal"><span class="c-time">337m</span><h3>해녀의부엌 북촌점</h3><p>걸어서 갈 수 있는 거리의 백반 · 정식.</p></li>
+    <li class="reveal"><span class="c-time">차 5–10분</span><h3>함덕 해수욕장</h3><p>에메랄드빛 바다와 백사장, 산책로가 있는 동부 대표 해변.</p></li>
+    <li class="reveal"><span class="c-time">차 5–10분</span><h3>조천 전통시장</h3><p>제주 특산물과 동네 정취를 느끼는 시장.</p></li>
+  </ol>
+  <details class="more-food reveal">
+    <summary>근처 해산물 맛집 더 보기</summary>
+    <ul>
+      <li>해녀촌 <span>약 1.3km · 생선회</span></li>
+      <li>동복해녀해산물직판장 <span>약 2.1km · 해물요리</span></li>
+      <li>곰막식당 <span>약 2.3km · 생선회</span></li>
+      <li>뱅규네제주고기국수 <span>약 2.4km · 향토 음식</span></li>
+    </ul>
+  </details>
+</section>
+</main>
+
+<footer class="footer">
+  <p class="logo-en">à la papa</p>
+  <p>북촌 아라파파 · 제주특별자치도 제주시 조천읍 북촌15길 60 · <a href="tel:0647648204">064-764-8204</a></p>
+  <p class="small">매일 10:00 – 19:00 · 라스트 오더 18:30</p>
+  <button class="share" id="shareBtn" type="button">친구에게 공유하기</button>
+</footer>
+
+<!-- 휴대폰 하단 고정 바 -->
+<nav class="dock" aria-label="빠른 메뉴">
+  <a href="tel:0647648204"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>전화</a>
+  <a href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%EC%8B%9C%20%EC%A1%B0%EC%B2%9C%EC%9D%8D%20%EB%B6%81%EC%B4%8C15%EA%B8%B8%2060" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>길찾기</a>
+  <a href="#parking"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H6v18h4v-6h3a6 6 0 0 0 0-12zm.2 8H10V7h3.2a2 2 0 0 1 0 4z"/></svg>주차</a>
+  <a href="#menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg>메뉴</a>
+</nav>
+
+<script src="js/main.js"></script>
+</body>
+</html>
